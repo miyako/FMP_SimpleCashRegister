@@ -11,7 +11,11 @@
 	"windowMaxHeight": 560,
 	"rightMargin": 0,
 	"bottomMargin": 0,
-	"events": ["onLoad", "onUnload", "onSelectionChange"],
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onSelectionChange"
+	],
 	"windowTitle": "設定",
 	"destination": "detailScreen",
 	"method": "method.4dm",
@@ -20,7 +24,11 @@
 			"objects": {
 				"tabNav": {
 					"type": "tab",
-					"labels": ["メニュー", "スタッフ", "営業日"],
+					"labels": [
+						"メニュー",
+						"スタッフ",
+						"営業日"
+					],
 					"action": "gotoPage",
 					"top": 56,
 					"left": 20,
@@ -55,7 +63,10 @@
 							"width": 70,
 							"minWidth": 60,
 							"truncateMode": "none",
-							"header": { "name": "hdrMenuCode", "text": "コード" }
+							"header": {
+								"name": "hdrMenuCode",
+								"text": "コード"
+							}
 						},
 						{
 							"name": "colMenuName",
@@ -63,7 +74,10 @@
 							"width": 240,
 							"minWidth": 120,
 							"truncateMode": "none",
-							"header": { "name": "hdrMenuName", "text": "メニュー名" }
+							"header": {
+								"name": "hdrMenuName",
+								"text": "メニュー名"
+							}
 						},
 						{
 							"name": "colUnitPrice",
@@ -72,7 +86,10 @@
 							"minWidth": 70,
 							"truncateMode": "none",
 							"textAlign": "right",
-							"header": { "name": "hdrUnitPrice", "text": "単価" }
+							"header": {
+								"name": "hdrUnitPrice",
+								"text": "単価"
+							}
 						},
 						{
 							"name": "colTabNo",
@@ -81,7 +98,10 @@
 							"minWidth": 50,
 							"truncateMode": "none",
 							"textAlign": "right",
-							"header": { "name": "hdrTabNo", "text": "タブ" }
+							"header": {
+								"name": "hdrTabNo",
+								"text": "タブ"
+							}
 						},
 						{
 							"name": "colSortNo",
@@ -90,7 +110,10 @@
 							"minWidth": 50,
 							"truncateMode": "none",
 							"textAlign": "right",
-							"header": { "name": "hdrSortNo", "text": "順" }
+							"header": {
+								"name": "hdrSortNo",
+								"text": "順"
+							}
 						}
 					]
 				},
@@ -192,7 +215,9 @@
 					"width": 90,
 					"height": 36,
 					"method": "ObjectMethods/btnMenuAdd.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnMenuUpdate": {
 					"type": "button",
@@ -202,7 +227,9 @@
 					"width": 90,
 					"height": 36,
 					"method": "ObjectMethods/btnMenuUpdate.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnMenuDelete": {
 					"type": "button",
@@ -212,7 +239,9 @@
 					"width": 90,
 					"height": 36,
 					"method": "ObjectMethods/btnMenuDelete.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"menuHintText": {
 					"type": "text",
@@ -243,7 +272,10 @@
 							"width": 90,
 							"minWidth": 60,
 							"truncateMode": "none",
-							"header": { "name": "hdrStaffCode", "text": "スタッフID" }
+							"header": {
+								"name": "hdrStaffCode",
+								"text": "スタッフID"
+							}
 						},
 						{
 							"name": "colStaffName",
@@ -251,7 +283,10 @@
 							"width": 300,
 							"minWidth": 150,
 							"truncateMode": "none",
-							"header": { "name": "hdrStaffName", "text": "スタッフ名" }
+							"header": {
+								"name": "hdrStaffName",
+								"text": "スタッフ名"
+							}
 						}
 					]
 				},
@@ -299,7 +334,9 @@
 					"width": 90,
 					"height": 36,
 					"method": "ObjectMethods/btnStaffAdd.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnStaffDelete": {
 					"type": "button",
@@ -309,7 +346,9 @@
 					"width": 90,
 					"height": 36,
 					"method": "ObjectMethods/btnStaffDelete.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				}
 			}
 		},
@@ -362,9 +401,12 @@
 					"width": 120,
 					"height": 40,
 					"method": "ObjectMethods/btnSaveBase.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				}
 			}
 		}
-	]
+	],
+	"colorScheme": "light"
 }

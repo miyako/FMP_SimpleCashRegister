@@ -60,16 +60,18 @@ $sale.lineTotal:=$menu.unitPrice*2
 $status:=$sale.save()
 ASSERT($status.success; "sale line saved")
 
-$path:=Folder(fk database folder).platformPath+"/売上日報_test.pdf"
+$path:=Folder(fk database folder).file("売上日報_test.pdf").platformPath
 $ok:=ExportDailyReportPDF($day; $path)
 ASSERT($ok; "daily report PDF written")
 ASSERT(Test path name($path)=Is a document; "daily report PDF exists")
+ASSERT(Get document size($path)>0; "daily report PDF has content")
 DELETE DOCUMENT($path)
 
-$path:=Folder(fk database folder).platformPath+"/時間帯別集計_test.pdf"
+$path:=Folder(fk database folder).file("時間帯別集計_test.pdf").platformPath
 $ok:=ExportHourlyJournalPDF($day; $path)
 ASSERT($ok; "hourly journal PDF written")
 ASSERT(Test path name($path)=Is a document; "hourly journal PDF exists")
+ASSERT(Get document size($path)>0; "hourly journal PDF has content")
 DELETE DOCUMENT($path)
 
 $sales:=ds.SaleLines.all()

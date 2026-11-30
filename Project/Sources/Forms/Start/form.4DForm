@@ -11,12 +11,17 @@
 	"windowMaxHeight": 420,
 	"rightMargin": 0,
 	"bottomMargin": 0,
-	"events": ["onLoad", "onUnload"],
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
 	"windowTitle": "necoregi_fm",
 	"destination": "detailScreen",
 	"method": "method.4dm",
 	"pages": [
-		{ "objects": {} },
+		{
+			"objects": {}
+		},
 		{
 			"objects": {
 				"bgRect": {
@@ -123,7 +128,9 @@
 					"defaultButton": true,
 					"action": "accept",
 					"method": "ObjectMethods/btnStart.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnAbout": {
 					"type": "button",
@@ -133,7 +140,9 @@
 					"width": 100,
 					"height": 32,
 					"method": "ObjectMethods/btnAbout.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnInfo": {
 					"type": "button",
@@ -143,9 +152,12 @@
 					"width": 100,
 					"height": 32,
 					"method": "ObjectMethods/btnInfo.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				}
 			}
 		}
-	]
+	],
+	"colorScheme": "light"
 }

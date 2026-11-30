@@ -35,10 +35,4 @@ $body:=$body+Char(Carriage return)+Char(Line feed)+Reg_Pad("合計"; 38; False)+
 
 $data:=New object("titleText"; "売上日報"; "subText"; "営業日: "+Reg_FormatDateJP($day); "bodyText"; $body; "footerText"; "necoregi_fm（簡易レジスター 4D移植版）")
 
-SET PRINT OPTION(Destination option; 3; $path)
-OPEN PRINTING JOB
-FORM LOAD("SalesReport"; $data)
-PRINT FORM("SalesReport")
-CLOSE PRINTING JOB
-
-$ok:=Test path name($path)=Is a document
+$ok:=Reg_PrintFormToPDF("SalesReport"; $data; $path)

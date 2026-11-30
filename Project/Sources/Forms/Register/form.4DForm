@@ -11,12 +11,17 @@
 	"windowMaxHeight": 760,
 	"rightMargin": 0,
 	"bottomMargin": 0,
-	"events": ["onLoad", "onUnload"],
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
 	"windowTitle": "necoregi_fm",
 	"destination": "detailScreen",
 	"method": "method.4dm",
 	"pages": [
-		{ "objects": {} },
+		{
+			"objects": {}
+		},
 		{
 			"objects": {
 				"headerRect": {
@@ -77,7 +82,9 @@
 					"width": 80,
 					"height": 36,
 					"method": "ObjectMethods/btnSettings.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"catMsg": {
 					"type": "input",
@@ -110,7 +117,10 @@
 							"width": 220,
 							"minWidth": 120,
 							"truncateMode": "none",
-							"header": { "name": "hdrMenu", "text": "品名" }
+							"header": {
+								"name": "hdrMenu",
+								"text": "品名"
+							}
 						},
 						{
 							"name": "colQty",
@@ -119,7 +129,10 @@
 							"minWidth": 60,
 							"truncateMode": "none",
 							"textAlign": "right",
-							"header": { "name": "hdrQty", "text": "数量" }
+							"header": {
+								"name": "hdrQty",
+								"text": "数量"
+							}
 						},
 						{
 							"name": "colLine",
@@ -128,7 +141,10 @@
 							"minWidth": 80,
 							"truncateMode": "none",
 							"textAlign": "right",
-							"header": { "name": "hdrLine", "text": "金額" }
+							"header": {
+								"name": "hdrLine",
+								"text": "金額"
+							}
 						}
 					]
 				},
@@ -140,7 +156,9 @@
 					"width": 40,
 					"height": 32,
 					"method": "ObjectMethods/btnPlus.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnMinus": {
 					"type": "button",
@@ -150,7 +168,9 @@
 					"width": 40,
 					"height": 32,
 					"method": "ObjectMethods/btnMinus.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnDelete": {
 					"type": "button",
@@ -160,7 +180,9 @@
 					"width": 80,
 					"height": 32,
 					"method": "ObjectMethods/btnDelete.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"tab1": {
 					"type": "button",
@@ -170,7 +192,9 @@
 					"width": 136,
 					"height": 40,
 					"method": "ObjectMethods/TabButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"tab2": {
 					"type": "button",
@@ -180,7 +204,9 @@
 					"width": 136,
 					"height": 40,
 					"method": "ObjectMethods/TabButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"tab3": {
 					"type": "button",
@@ -190,7 +216,9 @@
 					"width": 136,
 					"height": 40,
 					"method": "ObjectMethods/TabButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"tab4": {
 					"type": "button",
@@ -200,7 +228,9 @@
 					"width": 136,
 					"height": 40,
 					"method": "ObjectMethods/TabButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"tab5": {
 					"type": "button",
@@ -210,7 +240,9 @@
 					"width": 136,
 					"height": 40,
 					"method": "ObjectMethods/TabButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"tab6": {
 					"type": "button",
@@ -220,7 +252,9 @@
 					"width": 136,
 					"height": 40,
 					"method": "ObjectMethods/TabButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb1": {
 					"type": "button",
@@ -230,7 +264,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb2": {
 					"type": "button",
@@ -240,7 +276,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb3": {
 					"type": "button",
@@ -250,7 +288,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb4": {
 					"type": "button",
@@ -260,7 +300,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb5": {
 					"type": "button",
@@ -270,7 +312,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb6": {
 					"type": "button",
@@ -280,7 +324,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb7": {
 					"type": "button",
@@ -290,7 +336,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb8": {
 					"type": "button",
@@ -300,7 +348,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"mb9": {
 					"type": "button",
@@ -310,7 +360,9 @@
 					"width": 136,
 					"height": 64,
 					"method": "ObjectMethods/MenuButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"lblSubtotal": {
 					"type": "text",
@@ -416,7 +468,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key8": {
 					"type": "button",
@@ -427,7 +481,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key9": {
 					"type": "button",
@@ -438,7 +494,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key4": {
 					"type": "button",
@@ -449,7 +507,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key5": {
 					"type": "button",
@@ -460,7 +520,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key6": {
 					"type": "button",
@@ -471,7 +533,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key1": {
 					"type": "button",
@@ -482,7 +546,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key2": {
 					"type": "button",
@@ -493,7 +559,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key3": {
 					"type": "button",
@@ -504,7 +572,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key0": {
 					"type": "button",
@@ -515,7 +585,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"key00": {
 					"type": "button",
@@ -526,7 +598,9 @@
 					"height": 56,
 					"fontSize": 18,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"keyBS": {
 					"type": "button",
@@ -537,7 +611,9 @@
 					"height": 56,
 					"fontSize": 16,
 					"method": "ObjectMethods/KeyButton.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnPayMode": {
 					"type": "button",
@@ -548,7 +624,9 @@
 					"height": 56,
 					"fontSize": 16,
 					"method": "ObjectMethods/btnPayMode.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnClear": {
 					"type": "button",
@@ -559,7 +637,9 @@
 					"height": 56,
 					"fontSize": 16,
 					"method": "ObjectMethods/btnClear.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnCheckout": {
 					"type": "button",
@@ -571,7 +651,9 @@
 					"fontSize": 24,
 					"fontWeight": "bold",
 					"method": "ObjectMethods/btnCheckout.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnDailyReport": {
 					"type": "button",
@@ -581,7 +663,9 @@
 					"width": 156,
 					"height": 44,
 					"method": "ObjectMethods/btnDailyReport.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnHourlyJournal": {
 					"type": "button",
@@ -591,9 +675,12 @@
 					"width": 156,
 					"height": 44,
 					"method": "ObjectMethods/btnHourlyJournal.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				}
 			}
 		}
-	]
+	],
+	"colorScheme": "light"
 }
