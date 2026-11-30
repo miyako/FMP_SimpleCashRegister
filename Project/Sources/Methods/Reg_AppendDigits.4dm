@@ -7,10 +7,10 @@ If ($digits="")
 Else
 	$newBuffer:=$buffer+$digits
 	// strip leading zeros but keep a single zero
-	While (($newBuffer.length>1) && ($newBuffer[[1]]="0"))
+	While ((Length($newBuffer)>1) && ($newBuffer[[1]]="0"))
 		$newBuffer:=Substring($newBuffer; 2)
 	End while
-	If ($newBuffer.length>9)
+	If (Length($newBuffer)>9)
 		$newBuffer:=Substring($newBuffer; 1; 9)
 	End if
 End if

@@ -1,38 +1,44 @@
-// ExportDailyReportPDF — 売上日報 (daily sales report) as a PDF via Write Pro.
-// Aggregates SaleLines for the given business day per menu item.
+// ExportDailyReportPDF — 売上日報 (daily sales report) as a PDF.
+// Uses the classic printing engine (SET PRINT OPTION destination = PDF file)
+// with the SalesReport print form.
+// NOTE: 4D Write Pro (WP New) crashes tool4d headless builds (SIGSEGV in
+// WriteImportInternal), so Write Pro is not used for report generation.
 #DECLARE($day : Date; $path : Text) -> $ok : Boolean
 
-var $html; $rows; $rowHtml : Text
+var $body : Text
 var $menus : 4D.EntitySelection
 var $menu : 4D.Entity
 var $lines : 4D.EntitySelection
 var $qtySum; $totalSum; $grandTotal; $grandQty; $i : Integer
-var $doc : Object
+var $data : Object
 
 $grandTotal:=0
 $grandQty:=0
-$rows:=""
+$body:=""
 
 $menus:=ds.Menus.all().orderBy("menuCode asc")
 For ($i; 0; $menus.length-1)
 	$menu:=$menus[$i]
 	$lines:=ds.SaleLines.query("saleDate = :1 && menuID = :2"; $day; $menu.ID)
 	If ($lines.length>0)
-		$qtySum:=Integer($lines.sum("qty"))
-		$totalSum:=Integer($lines.sum("lineTotal"))
+		$qtySum:=Int($lines.sum("qty"))
+		$totalSum:=Int($lines.sum("lineTotal"))
 		$grandTotal:=$grandTotal+$totalSum
 		$grandQty:=$grandQty+$qtySum
-		$rowHtml:="<tr><td>"+$menu.menuCode+"</td><td>"+$menu.menuName+"</td><td style='text-align:right'>"+String($qtySum)+"</td><td style='text-align:right'>"+Reg_FormatYen($totalSum)+"</td></tr>"
-		$rows:=$rows+$rowHtml
+		$body:=$body+Reg_Pad($menu.menuCode; 8; False)+Reg_Pad($menu.menuName; 24; False)+Reg_Pad(String($qtySum); 6; True)+Reg_Pad(Reg_FormatYen($totalSum); 12; True)+Char(Carriage return)+Char(Line feed)
 	End if
 End for
+If ($body="")
+	$body:="売上なし"+Char(Carriage return)+Char(Line feed)
+End if
+$body:=$body+Char(Carriage return)+Char(Line feed)+Reg_Pad("合計"; 38; False)+Reg_Pad(String($grandQty)+"点"; 6; True)+Reg_Pad(Reg_FormatYen($grandTotal); 12; True)
 
-$html:="<html><head><meta charset='utf-8'><style>body{font-family:'Hiragino Sans';}h1{font-size:20px;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:4px 8px;}th{background:#EEE;}.total{font-size:16px;font-weight:bold;}</style></head><body>"
-$html:=$html+"<h1>売上日報</h1><p>営業日: "+Reg_FormatDateJP($day)+"</p>"
-$html:=$html+"<table><tr><th>コード</th><th>メニュー名</th><th>数量</th><th>金額</th></tr>"+$rows+"</table>"
-$html:=$html+"<p class='total'>合計　"+String($grandQty)+"点　"+Reg_FormatYen($grandTotal)+"</p>"
-$html:=$html+"<p style='font-size:11px;color:#888;'>necoregi_fm（簡易レジスター 4D移植版）</p></body></html>"
+$data:=New object("titleText"; "売上日報"; "subText"; "営業日: "+Reg_FormatDateJP($day); "bodyText"; $body; "footerText"; "necoregi_fm（簡易レジスター 4D移植版）")
 
-$doc:=WP New($html)
-WP EXPORT DOCUMENT($doc; $path; wk pdf)
+SET PRINT OPTION(Destination option; 3; $path)
+OPEN PRINTING JOB
+FORM LOAD("SalesReport"; $data)
+PRINT FORM("SalesReport")
+CLOSE PRINTING JOB
+
 $ok:=Test path name($path)=Is a document

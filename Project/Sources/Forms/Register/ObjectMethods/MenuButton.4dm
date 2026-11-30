@@ -21,7 +21,7 @@ If ($event.code=On Clicked)
 				$found:=True
 			End if
 		End for
-		If Not($found)
+		If (Not($found))
 			Form.cartLines.push(New object("menuID"; $menu.ID; "menuCode"; $menu.menuCode; "menuName"; $menu.menuName; "unitPrice"; $menu.unitPrice; "qty"; 1))
 		End if
 		Reg_RefreshCartDisplay()

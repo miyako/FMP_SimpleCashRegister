@@ -8,8 +8,9 @@ If (FORM Event.code=On Clicked)
 		ALERT("一覧でスタッフを選択してください。")
 		return
 	End if
-	If (Confirm("削除しますか？"; $staff.staffName))
-		$status:=$staff.remove()
+	CONFIRM("削除しますか？"; $staff.staffName)
+	If (OK=1)
+		$status:=$staff.drop()
 		If ($status.success)
 			Form.staffs:=ds.Staffs.all().orderBy("staffCode asc")
 			Form.selectedStaff:=Null

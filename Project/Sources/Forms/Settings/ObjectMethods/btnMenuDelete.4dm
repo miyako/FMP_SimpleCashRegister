@@ -8,8 +8,9 @@ If (FORM Event.code=On Clicked)
 		ALERT("一覧でメニューを選択してください。")
 		return
 	End if
-	If (Confirm("削除しますか？"; $menu.menuName))
-		$status:=$menu.remove()
+	CONFIRM("削除しますか？"; $menu.menuName)
+	If (OK=1)
+		$status:=$menu.drop()
 		If ($status.success)
 			Form.menus:=ds.Menus.all().orderBy("menuCode asc")
 			Form.selectedMenu:=Null

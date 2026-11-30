@@ -1,0 +1,73 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "print",
+	"pages": [
+		{ "objects": {} },
+		{
+			"objects": {
+				"titleText": {
+					"type": "input",
+					"dataSource": "Form.titleText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"top": 40,
+					"left": 40,
+					"width": 515,
+					"height": 34,
+					"fontSize": 20,
+					"fontWeight": "bold"
+				},
+				"subText": {
+					"type": "input",
+					"dataSource": "Form.subText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"top": 84,
+					"left": 40,
+					"width": 515,
+					"height": 22,
+					"fontSize": 13
+				},
+				"bodyText": {
+					"type": "input",
+					"dataSource": "Form.bodyText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"multiline": "yes",
+					"top": 124,
+					"left": 40,
+					"width": 515,
+					"height": 600,
+					"fontSize": 11
+				},
+				"footerText": {
+					"type": "input",
+					"dataSource": "Form.footerText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"top": 770,
+					"left": 40,
+					"width": 515,
+					"height": 20,
+					"fontSize": 9,
+					"stroke": "#888888"
+				}
+			}
+		}
+	]
+}

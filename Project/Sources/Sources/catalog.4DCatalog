@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_SimpleCashRegister" uuid="B76E9F93D38B4F998A7258EC5C445298" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+</base>

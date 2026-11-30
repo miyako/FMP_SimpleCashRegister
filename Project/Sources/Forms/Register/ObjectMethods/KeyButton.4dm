@@ -7,8 +7,8 @@ If ($event.code=On Clicked)
 	$name:=$event.objectName
 	Case of
 		: ($name="keyBS")
-			If (Form.depositBuffer.length>0)
-				Form.depositBuffer:=Substring(Form.depositBuffer; 1; Form.depositBuffer.length-1)
+			If (Length(Form.depositBuffer)>0)
+				Form.depositBuffer:=Substring(Form.depositBuffer; 1; Length(Form.depositBuffer)-1)
 			End if
 		: ($name="key00")
 			Form.depositBuffer:=Reg_AppendDigits(Form.depositBuffer; "00")

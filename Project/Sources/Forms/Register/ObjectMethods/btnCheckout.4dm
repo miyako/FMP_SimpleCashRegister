@@ -41,7 +41,7 @@ If ($event.code=On Clicked)
 		$sale.qty:=$line.qty
 		$sale.lineTotal:=$line.unitPrice*$line.qty
 		$status:=$sale.save()
-		If Not($status.success)
+		If (Not($status.success))
 			$savedAll:=False
 		End if
 	End for

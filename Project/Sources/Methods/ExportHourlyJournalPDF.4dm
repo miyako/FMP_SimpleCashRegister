@@ -1,14 +1,16 @@
 // ExportHourlyJournalPDF — 時間帯別集計ジャーナル (hourly sales journal) as a
-// PDF via Write Pro. Buckets SaleLines of the given business day by hour.
+// PDF. Buckets SaleLines of the given business day by hour.
+// Uses the classic printing engine with the SalesReport print form (Write Pro
+// crashes tool4d headless builds — see docs/PORTING.md).
 #DECLARE($day : Date; $path : Text) -> $ok : Boolean
 
-var $html; $rows : Text
+var $body : Text
 var $lines : 4D.EntitySelection
 var $line : 4D.Entity
 var $hourTotals; $hourQtys : Collection
 var $h; $i : Integer
 var $grandTotal : Integer
-var $doc : Object
+var $data : Object
 
 $hourTotals:=New collection
 $hourQtys:=New collection
@@ -20,28 +22,30 @@ End for
 $lines:=ds.SaleLines.query("saleDate = :1"; $day)
 For ($i; 0; $lines.length-1)
 	$line:=$lines[$i]
-	$h:=Hour of($line.saleTime)
+	// a 4D time is seconds since midnight: hour = time \ 3600
+	$h:=($line.saleTime\3600)
 	$hourTotals[$h]:=$hourTotals[$h]+$line.lineTotal
 	$hourQtys[$h]:=$hourQtys[$h]+$line.qty
 End for
-$grandTotal:=Integer($lines.sum("lineTotal"))
+$grandTotal:=Int($lines.sum("lineTotal"))
 
-$rows:=""
+$body:=""
 For ($h; 0; 23)
 	If (($hourQtys[$h]>0) | ($hourTotals[$h]>0))
-		$rows:=$rows+"<tr><td>"+String($h; "00")+":00</td><td style='text-align:right'>"+String($hourQtys[$h])+"</td><td style='text-align:right'>"+Reg_FormatYen($hourTotals[$h])+"</td></tr>"
+		$body:=$body+Reg_Pad(String($h; "00")+":00"; 12; False)+Reg_Pad(String($hourQtys[$h]); 6; True)+Reg_Pad(Reg_FormatYen($hourTotals[$h]); 12; True)+Char(Carriage return)+Char(Line feed)
 	End if
 End for
-If ($rows="")
-	$rows:="<tr><td colspan='3' style='text-align:center'>売上なし</td></tr>"
+If ($body="")
+	$body:="売上なし"+Char(Carriage return)+Char(Line feed)
 End if
+$body:=$body+Char(Carriage return)+Char(Line feed)+Reg_Pad("合計"; 18; False)+Reg_Pad(Reg_FormatYen($grandTotal); 12; True)
 
-$html:="<html><head><meta charset='utf-8'><style>body{font-family:'Hiragino Sans';}h1{font-size:20px;}table{border-collapse:collapse;width:60%;}th,td{border:1px solid #999;padding:4px 8px;}th{background:#EEE;}.total{font-size:16px;font-weight:bold;}</style></head><body>"
-$html:=$html+"<h1>時間帯別集計ジャーナル</h1><p>営業日: "+Reg_FormatDateJP($day)+"</p>"
-$html:=$html+"<table><tr><th>時間帯</th><th>点数</th><th>金額</th></tr>"+$rows+"</table>"
-$html:=$html+"<p class='total'>合計　"+Reg_FormatYen($grandTotal)+"</p>"
-$html:=$html+"<p style='font-size:11px;color:#888;'>necoregi_fm（簡易レジスター 4D移植版）</p></body></html>"
+$data:=New object("titleText"; "時間帯別集計ジャーナル"; "subText"; "営業日: "+Reg_FormatDateJP($day); "bodyText"; $body; "footerText"; "necoregi_fm（簡易レジスター 4D移植版）")
 
-$doc:=WP New($html)
-WP EXPORT DOCUMENT($doc; $path; wk pdf)
+SET PRINT OPTION(Destination option; 3; $path)
+OPEN PRINTING JOB
+FORM LOAD("SalesReport"; $data)
+PRINT FORM("SalesReport")
+CLOSE PRINTING JOB
+
 $ok:=Test path name($path)=Is a document
