@@ -1,0 +1,156 @@
+# Porting notes — FileMaker 簡易レジスター → 4D
+
+How the Claris FileMaker sample
+[簡易レジスター](https://content.claris.com/jpapps/0135) was ported to a 4D
+project, and every 4D-specific gotcha hit on the way. Verified against
+**4D 21.2 LTS (100695)** on macOS (Apple silicon).
+
+## 1. Surveying the source
+
+The `.fmp12` was read with `fmptools` (no FileMaker Pro needed):
+
+- `fmptools dump` for tables/columns/records (schema + sample data as JSON)
+- layout and script inventory for the workflow
+
+Findings carried into the port:
+
+| FileMaker | 4D |
+|---|---|
+| Tables `Settings`, `Menus`, `Staffs`, `SaleLines` | same four tables in `catalog.4DCatalog` (collation `ja`) |
+| Menu records 0001–0013 (prices 500 … 250) | seeded verbatim from `Resources/seed.json` |
+| Staff names with U+3000 (芥川　寅之介 …) | kept verbatim; asserted byte-exact in the test |
+| Menu tabs 定食/麺類/丼物/ドリンク/デザート/その他 | stored as one `menuTabNames` text joined with `Char(29)` (U+001D), split at runtime |
+| Layouts → Start / Register / Settings | project forms `Start`, `Register`, `Settings` |
+| Save-as-PDF report layouts | classic print engine → PDF (`SalesReport` print form) |
+| E-mail the report as attachment | out of scope for this port |
+
+## 2. Porting decisions
+
+- **Business day**: the FileMaker sample ships 2024/06/11 as its sample
+  business day. The port seeds `Current date` instead so the demo is alive on
+  any day it is opened; the seed is otherwise verbatim.
+- **Cart state** lives in `Form.cartLines` (collection of objects) as the
+  source of truth; `Reg_RefreshCartDisplay` rebuilds the display collection
+  for the list box from it. Keypad input goes through `Reg_AppendDigits`
+  (collapses leading zeros, caps at 9 digits).
+- **Payment modes**: 現金 (cash, change = deposit − subtotal, deposit must
+  cover the subtotal) and 預かり (on-account, no change). The totals inputs
+  are display-only; the deposit is entered with the keypad, as in the
+  original.
+- **Checkout** writes one `SaleLines` entity per cart line with
+  `Current date`/`Current time`, then clears the cart.
+- **Reports** are printed with `SET PRINT OPTION(Destination option; 3;
+  path)` + `FORM LOAD("SalesReport"; data)` + `PRINT FORM` — see the print
+  engine notes below for why 4D Write Pro was rejected.
+
+## 3. 4D language gotchas (each one cost a debugging round)
+
+- **Project layout**: the `.4DProject` file must sit at
+  `Project/{Name}.4DProject`. Putting it inside `Sources/` makes 4D resolve
+  `Sources/Methods` as `Sources/Sources/Methods` and every
+  `--startup-method` fails with `[-10508] Project method not found`.
+- **No line continuation**: a statement ends at the line end; a trailing
+  `\` does not continue it.
+- **`If` conditions must be parenthesized**: `If (Not($x))` — the
+  unparenthesized form fails with error 37 ("A `:=` was expected") plus
+  orphaned `End if` errors.
+- **There is no `Day of Week` command.** Weekday is computed with a
+  Monday-anchored modulo: `(($day-!2000-01-03!)%7)` into a 月火水木金土日
+  array.
+- **`DataClass` has no `.save(obj)` member** (`[-10729] Unknown member
+  method`): use `ds.X.new()` + field assigns + `$entity.save()`.
+- **`Text` has no `.length` property** (error 55 "A Boolean argument was
+  expected" in conditions): use `Length($text)`. Collections and entity
+  selections do have `.length`.
+- **There is no `Integer` command** — it resolved as an unknown *project
+  method* (`[-10508]`); truncation is `Int()`.
+- **Entity deletion is `.drop()`**, not `.remove()`.
+- **`CONFIRM` returns nothing** — it sets the `OK` system variable; write
+  `CONFIRM(...)` then `If (OK=1)`.
+- **There is no `Hour of` command.** A 4D time is seconds since midnight:
+  hour = `time\3600`.
+- **`JSON Parse` of `seed.json` read with `File("/RESOURCES/seed.json")
+  .getText()`** works headless; `\u001d` escapes survive the round trip.
+
+## 4. Write Pro is unusable headless
+
+`WP New` — even with no arguments — **segfaults tool4d** (21.2 LTS, macOS
+arm64): `EXC_BAD_ACCESS / SIGSEGV` in `WriteImportInternal(runtime4dLink*,
+bool)`, before any document exists. The first report implementation built an
+HTML string and crashed the whole process on `WP New($html)`.
+
+The reports therefore use the **classic printing engine** instead, which
+works headless in `tool4d` and in GUI 4D alike.
+
+## 5. Printing to PDF — three separate traps
+
+1. **A print form without markers prints blank/truncated pages.** The
+   `SalesReport` form declares `"markerHeader": 0, "markerBody": 760` at the
+   form root; without them the detail area has zero height.
+2. **The PDF is written asynchronously after `CLOSE PRINTING JOB`.** Reading
+   (or asserting on) the file immediately after the job closes yields a
+   missing or 0-byte file — `Reg_PrintFormToPDF` polls
+   `Get document size($path)` for up to ~5 s before returning.
+3. **Path building**: `Folder(fk database folder).platformPath` ends with a
+   path separator, so `... + "/name.pdf"` produces a file literally named
+   `:name.pdf`. Build paths with `Folder(...).file("name.pdf").platformPath`.
+   `System folder(Desktop)` returns an HFS-style path, which the print
+   engine accepts fine.
+
+## 6. tool4d headless protocol
+
+- `--data` must be an **absolute** path on macOS (relative → "Read-only file
+  system"); `--create-data` creates the missing data file.
+- **Gate on a stdout marker, never on the exit code**: a failed `ASSERT`
+  prints to stderr and the process still exits 0. `Test_All` ends with
+  `LOG EVENT(Into system standard outputs; "PASS Test_All")`.
+- Install an error handler (`ON ERR CALL`) while debugging: the handler log
+  names the failing method and line (`failed in Reg_AppendDigits:10 (55)`),
+  which raw stderr does not.
+- **The data file is locked by a running GUI 4D** — run headless probes
+  against a scratch copy of the project while a GUI instance is open.
+- A whole-project compile check: copy the project, add a method calling
+  `Compile project`, run it with `tool4d`, read `compile.json`. The compile
+  caught four errors that the interpreted run silently forgave (`Integer`,
+  `.remove()`, two unparenthesized `CONFIRM` conditions).
+
+## 7. Form authoring
+
+- `boon` + the 4D Form schema validates every form; `input` `multiline` is
+  the enum `"automatic"|"yes"|"no"` and `wordwrap` is
+  `"automatic"|"normal"|"none"` — not booleans.
+- `fourdform -o out.png --language ja form.4DForm` renders static previews
+  (`docs/previews/`).
+- **`colorScheme: "light"`** pins the demo to light mode; without it the
+  list box follows macOS dark mode while the form's own static rects keep
+  their fixed light colors, which looks broken on a dark-mode desktop.
+- Print forms use `"destination": "detailPrinter"` (not `"print"`).
+
+## 8. GUI test notes
+
+Synthetic clicks (CGEvent mouse events posted from `osascript -l
+JavaScript`) drive the real app: Start → Register, menu buttons, cart,
+checkout and both report buttons were exercised live. Notes:
+
+- 4D form objects are **not exposed to accessibility**; System Events sees
+  only window chrome. Post real mouse events.
+- Clicks land on whatever window is topmost at the point — raise the target
+  window first (click its title bar) or move overlapping windows away.
+- `screencapture -l <windowid>` fails while the window is occluded; capture
+  the full screen and crop instead.
+- The deposit keypad flow could not be clicked in the final session because
+  unrelated modal dialogs from other processes covered that screen area; the
+  keypad logic itself is covered by `Test_All` (`Reg_AppendDigits` asserts)
+  and the totals display logic was verified live (subtotal, pay-mode toggle,
+  insufficient-deposit message, cart clear after checkout).
+
+## 9. Verification summary
+
+- `tool4d --startup-method=Test_All`: **PASS** (38 assertions, fresh data
+  file, both PDFs written with content).
+- `Compile project`: **0 errors** (arm64 + generic targets).
+- GUI walkthrough with 4D 21.2: start screen renders (business day + staff),
+  Register opens, menu buttons add to the cart (subtotal ¥500 → ¥1,550),
+  checkout validation shows 預り金が足りないにゃ…, 預かり checkout writes the
+  sale and clears the cart, and both PDF buttons produce content-bearing
+  reports on the Desktop matching the recorded sale.
