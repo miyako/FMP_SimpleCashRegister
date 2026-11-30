@@ -1,0 +1,27 @@
+{
+	"settings": {
+		"systemName": "necoregi_fm",
+		"systemVersion": "1.0",
+		"menuTabNames": "定食\u001d麺類\u001d丼物\u001dドリンク\u001dデザート\u001dその他"
+	},
+	"menus": [
+		{"menuCode": "0001", "menuName": "日替わり定食A", "unitPrice": 500, "tabNo": 1, "sortNo": 1},
+		{"menuCode": "0002", "menuName": "焼魚定食", "unitPrice": 550, "tabNo": 1, "sortNo": 2},
+		{"menuCode": "0003", "menuName": "中華御膳", "unitPrice": 800, "tabNo": 1, "sortNo": 3},
+		{"menuCode": "0004", "menuName": "かけそば", "unitPrice": 290, "tabNo": 2, "sortNo": 1},
+		{"menuCode": "0005", "menuName": "もりうどん", "unitPrice": 300, "tabNo": 2, "sortNo": 2},
+		{"menuCode": "0006", "menuName": "ラーメン", "unitPrice": 500, "tabNo": 2, "sortNo": 3},
+		{"menuCode": "0007", "menuName": "日替わり丼", "unitPrice": 450, "tabNo": 3, "sortNo": 1},
+		{"menuCode": "0008", "menuName": "天丼", "unitPrice": 560, "tabNo": 3, "sortNo": 2},
+		{"menuCode": "0009", "menuName": "カレーライス", "unitPrice": 450, "tabNo": 3, "sortNo": 3},
+		{"menuCode": "0010", "menuName": "オレンジジュース", "unitPrice": 180, "tabNo": 4, "sortNo": 1},
+		{"menuCode": "0011", "menuName": "日替わりケーキ", "unitPrice": 450, "tabNo": 5, "sortNo": 1},
+		{"menuCode": "0012", "menuName": "モンブラン", "unitPrice": 460, "tabNo": 5, "sortNo": 2},
+		{"menuCode": "0013", "menuName": "ソフトクリーム", "unitPrice": 250, "tabNo": 5, "sortNo": 3}
+	],
+	"staffs": [
+		{"staffCode": "001", "staffName": "芥川\u3000寅之介"},
+		{"staffCode": "002", "staffName": "秋目\u3000漱石"},
+		{"staffCode": "003", "staffName": "池端\u3000康成"}
+	]
+}

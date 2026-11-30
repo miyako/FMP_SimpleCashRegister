@@ -1,0 +1,370 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 680,
+	"windowMinHeight": 560,
+	"windowMaxWidth": 680,
+	"windowMaxHeight": 560,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": ["onLoad", "onUnload", "onSelectionChange"],
+	"windowTitle": "設定",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"tabNav": {
+					"type": "tab",
+					"labels": ["メニュー", "スタッフ", "営業日"],
+					"action": "gotoPage",
+					"top": 56,
+					"left": 20,
+					"width": 320,
+					"height": 28
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"top": 8,
+					"left": 590,
+					"width": 70,
+					"height": 32,
+					"action": "accept"
+				}
+			}
+		},
+		{
+			"objects": {
+				"menusList": {
+					"type": "listbox",
+					"dataSource": "Form.menus",
+					"resizingMode": "legacy",
+					"top": 100,
+					"left": 20,
+					"width": 640,
+					"height": 260,
+					"columns": [
+						{
+							"name": "colMenuCode",
+							"dataSource": "This.menuCode",
+							"width": 70,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": { "name": "hdrMenuCode", "text": "コード" }
+						},
+						{
+							"name": "colMenuName",
+							"dataSource": "This.menuName",
+							"width": 240,
+							"minWidth": 120,
+							"truncateMode": "none",
+							"header": { "name": "hdrMenuName", "text": "メニュー名" }
+						},
+						{
+							"name": "colUnitPrice",
+							"dataSource": "This.unitPrice",
+							"width": 90,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"textAlign": "right",
+							"header": { "name": "hdrUnitPrice", "text": "単価" }
+						},
+						{
+							"name": "colTabNo",
+							"dataSource": "This.tabNo",
+							"width": 60,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"textAlign": "right",
+							"header": { "name": "hdrTabNo", "text": "タブ" }
+						},
+						{
+							"name": "colSortNo",
+							"dataSource": "This.sortNo",
+							"width": 60,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"textAlign": "right",
+							"header": { "name": "hdrSortNo", "text": "順" }
+						}
+					]
+				},
+				"lblEMenuCode": {
+					"type": "text",
+					"text": "コード",
+					"top": 384,
+					"left": 20,
+					"width": 60,
+					"height": 20,
+					"fontSize": 12
+				},
+				"editMenuCode": {
+					"type": "input",
+					"dataSource": "Form.editMenuCode",
+					"dataSourceTypeHint": "text",
+					"top": 404,
+					"left": 20,
+					"width": 60,
+					"height": 24
+				},
+				"lblEMenuName": {
+					"type": "text",
+					"text": "メニュー名",
+					"top": 384,
+					"left": 96,
+					"width": 90,
+					"height": 20,
+					"fontSize": 12
+				},
+				"editMenuName": {
+					"type": "input",
+					"dataSource": "Form.editMenuName",
+					"dataSourceTypeHint": "text",
+					"top": 404,
+					"left": 96,
+					"width": 200,
+					"height": 24
+				},
+				"lblEUnitPrice": {
+					"type": "text",
+					"text": "単価",
+					"top": 384,
+					"left": 312,
+					"width": 40,
+					"height": 20,
+					"fontSize": 12
+				},
+				"editUnitPrice": {
+					"type": "input",
+					"dataSource": "Form.editUnitPrice",
+					"dataSourceTypeHint": "number",
+					"top": 404,
+					"left": 312,
+					"width": 80,
+					"height": 24
+				},
+				"lblETabNo": {
+					"type": "text",
+					"text": "タブ",
+					"top": 384,
+					"left": 408,
+					"width": 40,
+					"height": 20,
+					"fontSize": 12
+				},
+				"editTabNo": {
+					"type": "input",
+					"dataSource": "Form.editTabNo",
+					"dataSourceTypeHint": "number",
+					"top": 404,
+					"left": 408,
+					"width": 50,
+					"height": 24
+				},
+				"lblESortNo": {
+					"type": "text",
+					"text": "順",
+					"top": 384,
+					"left": 474,
+					"width": 30,
+					"height": 20,
+					"fontSize": 12
+				},
+				"editSortNo": {
+					"type": "input",
+					"dataSource": "Form.editSortNo",
+					"dataSourceTypeHint": "number",
+					"top": 404,
+					"left": 474,
+					"width": 50,
+					"height": 24
+				},
+				"btnMenuAdd": {
+					"type": "button",
+					"text": "追加",
+					"top": 448,
+					"left": 20,
+					"width": 90,
+					"height": 36,
+					"method": "ObjectMethods/btnMenuAdd.4dm",
+					"events": ["onClick"]
+				},
+				"btnMenuUpdate": {
+					"type": "button",
+					"text": "更新",
+					"top": 448,
+					"left": 120,
+					"width": 90,
+					"height": 36,
+					"method": "ObjectMethods/btnMenuUpdate.4dm",
+					"events": ["onClick"]
+				},
+				"btnMenuDelete": {
+					"type": "button",
+					"text": "削除",
+					"top": 448,
+					"left": 220,
+					"width": 90,
+					"height": 36,
+					"method": "ObjectMethods/btnMenuDelete.4dm",
+					"events": ["onClick"]
+				},
+				"menuHintText": {
+					"type": "text",
+					"text": "タブNo.は1〜6（設定のタブ名に対応）、順はタブ内の表示順です。",
+					"top": 500,
+					"left": 20,
+					"width": 620,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#888888"
+				}
+			}
+		},
+		{
+			"objects": {
+				"staffsList": {
+					"type": "listbox",
+					"dataSource": "Form.staffs",
+					"resizingMode": "legacy",
+					"top": 100,
+					"left": 20,
+					"width": 640,
+					"height": 260,
+					"columns": [
+						{
+							"name": "colStaffCode",
+							"dataSource": "This.staffCode",
+							"width": 90,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": { "name": "hdrStaffCode", "text": "スタッフID" }
+						},
+						{
+							"name": "colStaffName",
+							"dataSource": "This.staffName",
+							"width": 300,
+							"minWidth": 150,
+							"truncateMode": "none",
+							"header": { "name": "hdrStaffName", "text": "スタッフ名" }
+						}
+					]
+				},
+				"lblEStaffCode": {
+					"type": "text",
+					"text": "スタッフID",
+					"top": 384,
+					"left": 20,
+					"width": 80,
+					"height": 20,
+					"fontSize": 12
+				},
+				"editStaffCode": {
+					"type": "input",
+					"dataSource": "Form.editStaffCode",
+					"dataSourceTypeHint": "text",
+					"top": 404,
+					"left": 20,
+					"width": 80,
+					"height": 24
+				},
+				"lblEStaffName": {
+					"type": "text",
+					"text": "スタッフ名",
+					"top": 384,
+					"left": 116,
+					"width": 80,
+					"height": 20,
+					"fontSize": 12
+				},
+				"editStaffName": {
+					"type": "input",
+					"dataSource": "Form.editStaffName",
+					"dataSourceTypeHint": "text",
+					"top": 404,
+					"left": 116,
+					"width": 240,
+					"height": 24
+				},
+				"btnStaffAdd": {
+					"type": "button",
+					"text": "追加",
+					"top": 448,
+					"left": 20,
+					"width": 90,
+					"height": 36,
+					"method": "ObjectMethods/btnStaffAdd.4dm",
+					"events": ["onClick"]
+				},
+				"btnStaffDelete": {
+					"type": "button",
+					"text": "削除",
+					"top": 448,
+					"left": 120,
+					"width": 90,
+					"height": 36,
+					"method": "ObjectMethods/btnStaffDelete.4dm",
+					"events": ["onClick"]
+				}
+			}
+		},
+		{
+			"objects": {
+				"lblBusinessDayEdit": {
+					"type": "text",
+					"text": "営業日",
+					"top": 116,
+					"left": 20,
+					"width": 80,
+					"height": 24,
+					"fontSize": 14
+				},
+				"businessDayEdit": {
+					"type": "input",
+					"dataSource": "Form.businessDayEdit",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort",
+					"top": 112,
+					"left": 120,
+					"width": 160,
+					"height": 26
+				},
+				"lblTabNamesEdit": {
+					"type": "text",
+					"text": "メニュータブ名（1行に1つ、最大6つ）",
+					"top": 160,
+					"left": 20,
+					"width": 400,
+					"height": 20,
+					"fontSize": 14
+				},
+				"tabNamesEdit": {
+					"type": "input",
+					"dataSource": "Form.menuTabNamesEdit",
+					"dataSourceTypeHint": "text",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"top": 184,
+					"left": 20,
+					"width": 640,
+					"height": 140
+				},
+				"btnSaveBase": {
+					"type": "button",
+					"text": "保存",
+					"top": 344,
+					"left": 20,
+					"width": 120,
+					"height": 40,
+					"method": "ObjectMethods/btnSaveBase.4dm",
+					"events": ["onClick"]
+				}
+			}
+		}
+	]
+}

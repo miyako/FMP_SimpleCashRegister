@@ -1,0 +1,151 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 520,
+	"windowMinHeight": 420,
+	"windowMaxWidth": 520,
+	"windowMaxHeight": 420,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": ["onLoad", "onUnload"],
+	"windowTitle": "necoregi_fm",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{ "objects": {} },
+		{
+			"objects": {
+				"bgRect": {
+					"type": "rectangle",
+					"top": 0,
+					"left": 0,
+					"width": 520,
+					"height": 420,
+					"fill": "#FFF8F0",
+					"stroke": "#FFF8F0",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"logoText": {
+					"type": "text",
+					"text": "necoregi_fm",
+					"top": 36,
+					"left": 60,
+					"width": 400,
+					"height": 40,
+					"fontSize": 30,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"stroke": "#4A3728"
+				},
+				"catText": {
+					"type": "text",
+					"text": "🐱",
+					"top": 86,
+					"left": 60,
+					"width": 400,
+					"height": 110,
+					"fontSize": 72,
+					"textAlign": "center",
+					"stroke": "#4A3728"
+				},
+				"taglineText": {
+					"type": "text",
+					"text": "猫の手も借りる簡易レジスター",
+					"top": 200,
+					"left": 60,
+					"width": 400,
+					"height": 22,
+					"fontSize": 13,
+					"textAlign": "center",
+					"stroke": "#8A7A6A"
+				},
+				"lblBusinessDay": {
+					"type": "text",
+					"text": "営業日",
+					"top": 246,
+					"left": 110,
+					"width": 80,
+					"height": 24,
+					"fontSize": 14,
+					"textAlign": "right",
+					"stroke": "#4A3728"
+				},
+				"businessDayText": {
+					"type": "input",
+					"dataSource": "Form.businessDayText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"top": 244,
+					"left": 200,
+					"width": 200,
+					"height": 26,
+					"fontSize": 15,
+					"stroke": "#4A3728"
+				},
+				"lblStaff": {
+					"type": "text",
+					"text": "スタッフ",
+					"top": 286,
+					"left": 110,
+					"width": 80,
+					"height": 24,
+					"fontSize": 14,
+					"textAlign": "right",
+					"stroke": "#4A3728"
+				},
+				"dropStaff": {
+					"type": "dropdown",
+					"dataSource": "Form.staffDrop",
+					"dataSourceTypeHint": "object",
+					"top": 284,
+					"left": 200,
+					"width": 200,
+					"height": 26,
+					"events": []
+				},
+				"btnStart": {
+					"type": "button",
+					"text": "はじめるにゃ",
+					"style": "flat",
+					"top": 340,
+					"left": 290,
+					"width": 200,
+					"height": 56,
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"defaultButton": true,
+					"action": "accept",
+					"method": "ObjectMethods/btnStart.4dm",
+					"events": ["onClick"]
+				},
+				"btnAbout": {
+					"type": "button",
+					"text": "？ About",
+					"top": 352,
+					"left": 30,
+					"width": 100,
+					"height": 32,
+					"method": "ObjectMethods/btnAbout.4dm",
+					"events": ["onClick"]
+				},
+				"btnInfo": {
+					"type": "button",
+					"text": "i Info",
+					"top": 352,
+					"left": 140,
+					"width": 100,
+					"height": 32,
+					"method": "ObjectMethods/btnInfo.4dm",
+					"events": ["onClick"]
+				}
+			}
+		}
+	]
+}
