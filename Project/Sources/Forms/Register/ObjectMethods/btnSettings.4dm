@@ -16,7 +16,7 @@ If ($event.code=On Clicked)
 		// reload tab names (they may have been edited)
 		var $tabs : Collection
 		var $i : Integer
-		$tabs:=Split string($settings.menuTabNames; Char(29))
+		$tabs:=Reg_SplitTabNames($settings.menuTabNames)
 		Form.tabNames:=$tabs
 		For ($i; 1; 6)
 			If ($i<=$tabs.length)

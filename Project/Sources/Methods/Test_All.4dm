@@ -21,6 +21,9 @@ $settings:=ds.Settings.all().first()
 ASSERT($settings#Null; "settings seeded")
 ASSERT($settings.systemName="necoregi_fm"; "systemName")
 ASSERT($settings.menuTabNames=("定食"+Char(29)+"麺類"+Char(29)+"丼物"+Char(29)+"ドリンク"+Char(29)+"デザート"+Char(29)+"その他"); "menuTabNames verbatim")
+// Split string does not split on Char(29) — the helper must work around it
+ASSERT(Reg_SplitTabNames($settings.menuTabNames).length=6; "Reg_SplitTabNames yields 6 names")
+ASSERT(Reg_SplitTabNames($settings.menuTabNames)[3]="ドリンク"; "tab4 name via helper")
 
 $menus:=ds.Menus.all()
 ASSERT($menus.length=13; "13 menu records")

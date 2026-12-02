@@ -12,7 +12,8 @@ If (FORM Event.code=On Clicked)
 	$ok:=ExportDailyReportPDF($settings.businessDay; $path)
 	If ($ok)
 		Form.catMessage:="売上日報を出力したにゃ: "+$path
-		ALERT("売上日報を出力しました。\n"+$path)
+		// open the report in the default PDF viewer (Preview on macOS)
+		OPEN URL(Convert path system to POSIX($path))
 	Else
 		Form.catMessage:="PDFの出力に失敗したにゃ…"
 	End if

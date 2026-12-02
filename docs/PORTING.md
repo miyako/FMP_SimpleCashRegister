@@ -147,6 +147,20 @@ works headless in `tool4d` and in GUI 4D alike.
   at 9 digits and `Reg_FormatYen` uses `"###,###,##0"` (9 positions), so the
   largest enterable amount always renders in full. Verified live at the cap
   (¥200,000,000) and headless (`Reg_FormatYen(999999999)`).
+- **Button titles can be multi-line**: a `Char(Carriage return)` inside an
+  `OBJECT SET TITLE` string renders as a second line. The 136px menu buttons
+  could not fit `オレンジジュース　¥180` on one line (ellipsis); name on
+  line 1 and price on line 2 fits every seeded name.
+- **`Split string` does not split on `Char(29)`** (U+001D, the FileMaker
+  group separator): it returns the whole string as a single element.
+  `Replace string` deletes the separator instead of substituting it, and
+  `Position` reports a wrong offset. Only per-character scanning via
+  `Character code` is reliable — see `Reg_SplitTabNames`. The bug made the
+  first tab button render the joined list (`定食麺類丼物ドリン・・・`)
+  and left tabs 2-6 empty.
+- **After generating a PDF, open it with `OPEN URL`** (a full file path is
+  accepted; convert an HFS path with `Convert path system to POSIX` first) —
+  better success feedback than an `ALERT` quoting the path.
 
 ## 8. GUI test notes
 

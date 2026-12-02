@@ -31,7 +31,7 @@ Case of
 		If ($settings#Null)
 			Form.dateText:=Reg_FormatDateJP($settings.businessDay)
 			// tab names: FileMaker stores them as a \x1d-separated list in one field
-			$tabs:=Split string($settings.menuTabNames; Char(29))
+			$tabs:=Reg_SplitTabNames($settings.menuTabNames)
 		Else
 			Form.dateText:=""
 			$tabs:=New collection

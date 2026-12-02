@@ -20,7 +20,7 @@ Case of
 		If ($settings#Null)
 			Form.businessDayEdit:=$settings.businessDay
 			// \x1d-separated list → one name per line for editing
-			$names:=Split string($settings.menuTabNames; Char(29))
+			$names:=Reg_SplitTabNames($settings.menuTabNames)
 			$text:=""
 			For ($i; 0; $names.length-1)
 				If ($i>0)

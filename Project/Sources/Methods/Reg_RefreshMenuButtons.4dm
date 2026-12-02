@@ -11,7 +11,10 @@ For ($i; 0; $menus.length-1)
 	$menu:=$menus[$i]
 	$slots.push($menu)
 	If ($i<9)
-		OBJECT SET TITLE(*; "mb"+String($i+1); $menu.menuName+"　"+Reg_FormatYen($menu.unitPrice))
+		// two-line title: name on the first line, price on the second — a single
+		// line with a long name (オレンジジュース　¥180 ≈ 145px) overflows the
+		// 136px button and renders an ellipsis
+		OBJECT SET TITLE(*; "mb"+String($i+1); $menu.menuName+Char(Carriage return)+Reg_FormatYen($menu.unitPrice))
 		OBJECT SET VISIBLE(*; "mb"+String($i+1); True)
 	End if
 End for
