@@ -125,6 +125,16 @@ works headless in `tool4d` and in GUI 4D alike.
   list box follows macOS dark mode while the form's own static rects keep
   their fixed light colors, which looks broken on a dark-mode desktop.
 - Print forms use `"destination": "detailPrinter"` (not `"print"`).
+- **A collection list box needs `"listboxType": "collection"` on the list
+  box object.** It is not inferred from the `dataSource`: without it the
+  box is array-based, never reads `Form.cart`, and the list stays **empty
+  with no error** even though the data is assigned — schema validation
+  passes either way. Symptom seen live: headers rendered, rows never did.
+- **An `input` defaults to a white background** (`fill` unset): two
+  display-only banner inputs with white text (`stroke: "#FFFFFF"`) and
+  `borderStyle: "none"` were white-on-white and invisible. Set
+  `"fill": "transparent"` (or a color) explicitly; a `text` object is
+  transparent by default, an `input` is not.
 
 ## 8. GUI test notes
 
