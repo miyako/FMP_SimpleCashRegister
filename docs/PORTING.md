@@ -158,9 +158,13 @@ works headless in `tool4d` and in GUI 4D alike.
   `Character code` is reliable — see `Reg_SplitTabNames`. The bug made the
   first tab button render the joined list (`定食麺類丼物ドリン・・・`)
   and left tabs 2-6 empty.
-- **After generating a PDF, open it with `OPEN URL`** (a full file path is
-  accepted; convert an HFS path with `Convert path system to POSIX` first) —
-  better success feedback than an `ALERT` quoting the path.
+- **After generating a PDF, open it with `OPEN URL` — and pass the system
+  (HFS) path, not a POSIX one.** `OPEN URL` with a POSIX path silently does
+  nothing when the filename contains non-ASCII characters (売上日報_….pdf
+  opened nothing, no error); the same call with the HFS path
+  (`Macintosh HD:Users:…:売上日報_….pdf`, exactly what
+  `System folder(Desktop)+$name` returns) opens Preview. Measured on 21.2
+  LTS 100695. Better success feedback than an `ALERT` quoting the path.
 - **Keyboard/touch-first UI**: every button on the Register form carries
   `"focusable": false` — Tab cannot park on a button and Space cannot
   simulate a click (the schema notes a focusable object "is always

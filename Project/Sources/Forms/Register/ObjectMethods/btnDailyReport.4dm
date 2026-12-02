@@ -14,8 +14,9 @@ If (FORM Event.code=On Clicked)
 	$ok:=Try(ExportDailyReportPDF($settings.businessDay; $path))
 	If ($ok)
 		Form.catMessage:="売上日報を出力したにゃ: "+$path
-		// open the report in the default PDF viewer (Preview on macOS)
-		OPEN URL(Convert path system to POSIX($path))
+		// open the report in the default PDF viewer (Preview on macOS);
+		// OPEN URL expects the system (HFS) path — a POSIX path silently does nothing
+		OPEN URL($path)
 	Else
 		Form.catMessage:="PDFの出力に失敗したにゃ… "+JSON Stringify(Last errors)
 	End if
