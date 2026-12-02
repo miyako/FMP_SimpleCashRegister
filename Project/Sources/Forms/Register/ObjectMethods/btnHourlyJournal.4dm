@@ -6,15 +6,17 @@ If (FORM Event.code=On Clicked)
 
 	$settings:=ds.Settings.all().first()
 	If ($settings=Null)
+		Form.catMessage:="設定レコードが読めませんにゃ…"
 		return
 	End if
 	$path:=Reg_ReportPath("時間帯別集計"; $settings.businessDay)
-	$ok:=ExportHourlyJournalPDF($settings.businessDay; $path)
+	// Try keeps a print-engine error from dying silently: report it in the cat message
+	$ok:=Try(ExportHourlyJournalPDF($settings.businessDay; $path))
 	If ($ok)
 		Form.catMessage:="時間帯別集計を出力したにゃ: "+$path
 		// open the report in the default PDF viewer (Preview on macOS)
 		OPEN URL(Convert path system to POSIX($path))
 	Else
-		Form.catMessage:="PDFの出力に失敗したにゃ…"
+		Form.catMessage:="PDFの出力に失敗したにゃ… "+JSON Stringify(Last errors)
 	End if
 End if
