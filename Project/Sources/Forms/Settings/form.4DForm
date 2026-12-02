@@ -129,6 +129,7 @@
 				"editMenuCode": {
 					"type": "input",
 					"dataSource": "Form.editMenuCode",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"top": 404,
 					"left": 20,
@@ -147,6 +148,7 @@
 				"editMenuName": {
 					"type": "input",
 					"dataSource": "Form.editMenuName",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"top": 404,
 					"left": 96,
@@ -165,6 +167,7 @@
 				"editUnitPrice": {
 					"type": "input",
 					"dataSource": "Form.editUnitPrice",
+					"multiline": "no",
 					"dataSourceTypeHint": "number",
 					"top": 404,
 					"left": 312,
@@ -183,6 +186,7 @@
 				"editTabNo": {
 					"type": "input",
 					"dataSource": "Form.editTabNo",
+					"multiline": "no",
 					"dataSourceTypeHint": "number",
 					"top": 404,
 					"left": 408,
@@ -201,6 +205,7 @@
 				"editSortNo": {
 					"type": "input",
 					"dataSource": "Form.editSortNo",
+					"multiline": "no",
 					"dataSourceTypeHint": "number",
 					"top": 404,
 					"left": 474,
@@ -302,6 +307,7 @@
 				"editStaffCode": {
 					"type": "input",
 					"dataSource": "Form.editStaffCode",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"top": 404,
 					"left": 20,
@@ -320,6 +326,7 @@
 				"editStaffName": {
 					"type": "input",
 					"dataSource": "Form.editStaffName",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"top": 404,
 					"left": 116,
@@ -366,6 +373,7 @@
 				"businessDayEdit": {
 					"type": "input",
 					"dataSource": "Form.businessDayEdit",
+					"multiline": "no",
 					"dataSourceTypeHint": "date",
 					"dateFormat": "systemShort",
 					"top": 112,
@@ -386,7 +394,7 @@
 					"type": "input",
 					"dataSource": "Form.menuTabNamesEdit",
 					"dataSourceTypeHint": "text",
-					"multiline": "yes",
+					"multiline": "no",
 					"wordwrap": "normal",
 					"top": 184,
 					"left": 20,

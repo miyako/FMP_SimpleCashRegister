@@ -49,6 +49,7 @@
 				"dateText": {
 					"type": "input",
 					"dataSource": "Form.dateText",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -64,6 +65,7 @@
 				"staffText": {
 					"type": "input",
 					"dataSource": "Form.staffText",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -92,6 +94,7 @@
 				"catMsg": {
 					"type": "input",
 					"dataSource": "Form.catMessage",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -403,6 +406,7 @@
 				"subtotalText": {
 					"type": "input",
 					"dataSource": "Form.subtotalText",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -430,6 +434,7 @@
 				"depositText": {
 					"type": "input",
 					"dataSource": "Form.depositText",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -446,6 +451,7 @@
 				"payModeText": {
 					"type": "input",
 					"dataSource": "Form.payModeText",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
@@ -471,6 +477,7 @@
 				"changeText": {
 					"type": "input",
 					"dataSource": "Form.changeText",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,

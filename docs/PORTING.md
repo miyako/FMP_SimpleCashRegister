@@ -158,6 +158,20 @@ works headless in `tool4d` and in GUI 4D alike.
   `Character code` is reliable — see `Reg_SplitTabNames`. The bug made the
   first tab button render the joined list (`定食麺類丼物ドリン・・・`)
   and left tabs 2-6 empty.
+- **Sales belong to the operating business day, not the calendar date.**
+  `btnCheckout` stamps every 取引管理明細 row with `Settings.businessDay`
+  (the day shown on the register banner). The first cut used
+  `Current date`, and the daily report — which queries
+  `saleDate = Settings.businessDay` — showed 0 sales for every checkout
+  made on a later calendar day. The FileMaker original reports on the
+  営業日 too; stamp the transaction date from the settings record.
+- **Inputs that must not accept a carriage return declare
+  `"multiline": "no"` explicitly** (the default is `"automatic"`, which
+  turns into a multiline area as soon as the object is tall enough).
+  Applied to every display-only Register/SalesReport/Start input and every
+  single-line Settings edit field; `"multiline": "no"` strips everything
+  after the first carriage return as soon as the value is edited. Only the
+  SalesReport `bodyText` stays `"yes"`.
 - **After generating a PDF, open it with `OPEN URL` — and pass the system
   (HFS) path, not a POSIX one.** `OPEN URL` with a POSIX path silently does
   nothing when the filename contains non-ASCII characters (売上日報_….pdf

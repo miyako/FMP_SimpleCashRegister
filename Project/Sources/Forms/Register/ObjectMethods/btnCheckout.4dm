@@ -8,11 +8,18 @@ var $line : Object
 var $sale : 4D.Entity
 var $status : Object
 var $savedAll : Boolean
+var $settings : 4D.Entity
 
 $event:=FORM Event
 If ($event.code=On Clicked)
 	If (Form.cartLines.length=0)
 		Form.catMessage:="カートは空だにゃ"
+		return
+	End if
+
+	$settings:=ds.Settings.all().first()
+	If ($settings=Null)
+		Form.catMessage:="設定レコードが読めませんにゃ…"
 		return
 	End if
 
@@ -32,7 +39,10 @@ If ($event.code=On Clicked)
 	For ($i; 0; Form.cartLines.length-1)
 		$line:=Form.cartLines[$i]
 		$sale:=ds.SaleLines.new()
-		$sale.saleDate:=Current date
+		// sales belong to the operating business day shown on the banner —
+		// NOT Current date: the daily report queries saleDate = businessDay,
+		// so calendar-dated sales never appear in it
+		$sale.saleDate:=$settings.businessDay
 		$sale.saleTime:=Current time
 		$sale.menuID:=$line.menuID
 		$sale.menuCode:=$line.menuCode

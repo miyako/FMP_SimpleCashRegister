@@ -83,6 +83,7 @@
 				"businessDayText": {
 					"type": "input",
 					"dataSource": "Form.businessDayText",
+					"multiline": "no",
 					"dataSourceTypeHint": "text",
 					"enterable": false,
 					"focusable": false,
