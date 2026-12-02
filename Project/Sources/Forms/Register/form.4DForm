@@ -58,7 +58,8 @@
 					"width": 180,
 					"height": 24,
 					"fontSize": 15,
-					"stroke": "#FFFFFF"
+					"stroke": "#FFFFFF",
+					"fill": "transparent"
 				},
 				"staffText": {
 					"type": "input",
@@ -72,7 +73,8 @@
 					"width": 240,
 					"height": 24,
 					"fontSize": 15,
-					"stroke": "#FFFFFF"
+					"stroke": "#FFFFFF",
+					"fill": "transparent"
 				},
 				"btnSettings": {
 					"type": "button",
@@ -146,7 +148,8 @@
 								"text": "金額"
 							}
 						}
-					]
+					],
+					"listboxType": "collection"
 				},
 				"btnPlus": {
 					"type": "button",
@@ -470,7 +473,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "7",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key8": {
 					"type": "button",
@@ -483,7 +491,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "8",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key9": {
 					"type": "button",
@@ -496,7 +509,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "9",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key4": {
 					"type": "button",
@@ -509,7 +527,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "4",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key5": {
 					"type": "button",
@@ -522,7 +545,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "5",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key6": {
 					"type": "button",
@@ -535,7 +563,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "6",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key1": {
 					"type": "button",
@@ -548,7 +581,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "1",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key2": {
 					"type": "button",
@@ -561,7 +599,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "2",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key3": {
 					"type": "button",
@@ -574,7 +617,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "3",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key0": {
 					"type": "button",
@@ -587,7 +635,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "0",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"key00": {
 					"type": "button",
