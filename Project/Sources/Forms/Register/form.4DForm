@@ -86,7 +86,8 @@
 					"method": "ObjectMethods/btnSettings.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"catMsg": {
 					"type": "input",
@@ -109,7 +110,7 @@
 					"resizingMode": "legacy",
 					"top": 110,
 					"left": 24,
-					"width": 420,
+					"width": 410,
 					"height": 260,
 					"fontTheme": "main",
 					"columns": [
@@ -149,7 +150,11 @@
 							}
 						}
 					],
-					"listboxType": "collection"
+					"listboxType": "collection",
+					"scrollbarHorizontal": "hidden",
+					"scrollbarVertical": "hidden",
+					"enterable": true,
+					"focusable": true
 				},
 				"btnPlus": {
 					"type": "button",
@@ -161,7 +166,8 @@
 					"method": "ObjectMethods/btnPlus.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"btnMinus": {
 					"type": "button",
@@ -173,7 +179,8 @@
 					"method": "ObjectMethods/btnMinus.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"btnDelete": {
 					"type": "button",
@@ -185,7 +192,8 @@
 					"method": "ObjectMethods/btnDelete.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"tab1": {
 					"type": "button",
@@ -197,7 +205,8 @@
 					"method": "ObjectMethods/TabButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"tab2": {
 					"type": "button",
@@ -209,7 +218,8 @@
 					"method": "ObjectMethods/TabButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"tab3": {
 					"type": "button",
@@ -221,7 +231,8 @@
 					"method": "ObjectMethods/TabButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"tab4": {
 					"type": "button",
@@ -233,7 +244,8 @@
 					"method": "ObjectMethods/TabButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"tab5": {
 					"type": "button",
@@ -245,7 +257,8 @@
 					"method": "ObjectMethods/TabButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"tab6": {
 					"type": "button",
@@ -257,7 +270,8 @@
 					"method": "ObjectMethods/TabButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb1": {
 					"type": "button",
@@ -269,7 +283,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb2": {
 					"type": "button",
@@ -281,7 +296,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb3": {
 					"type": "button",
@@ -293,7 +309,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb4": {
 					"type": "button",
@@ -305,7 +322,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb5": {
 					"type": "button",
@@ -317,7 +335,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb6": {
 					"type": "button",
@@ -329,7 +348,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb7": {
 					"type": "button",
@@ -341,7 +361,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb8": {
 					"type": "button",
@@ -353,7 +374,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"mb9": {
 					"type": "button",
@@ -365,7 +387,8 @@
 					"method": "ObjectMethods/MenuButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"lblSubtotal": {
 					"type": "text",
@@ -478,7 +501,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key8": {
 					"type": "button",
@@ -496,7 +520,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key9": {
 					"type": "button",
@@ -514,7 +539,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key4": {
 					"type": "button",
@@ -532,7 +558,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key5": {
 					"type": "button",
@@ -550,7 +577,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key6": {
 					"type": "button",
@@ -568,7 +596,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key1": {
 					"type": "button",
@@ -586,7 +615,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key2": {
 					"type": "button",
@@ -604,7 +634,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key3": {
 					"type": "button",
@@ -622,7 +653,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key0": {
 					"type": "button",
@@ -640,7 +672,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"key00": {
 					"type": "button",
@@ -653,7 +686,8 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"keyBS": {
 					"type": "button",
@@ -671,7 +705,8 @@
 					"shortcutAccel": false,
 					"shortcutShift": false,
 					"shortcutAlt": false,
-					"shortcutControl": false
+					"shortcutControl": false,
+					"focusable": false
 				},
 				"btnPayMode": {
 					"type": "button",
@@ -684,7 +719,8 @@
 					"method": "ObjectMethods/btnPayMode.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"btnClear": {
 					"type": "button",
@@ -697,7 +733,8 @@
 					"method": "ObjectMethods/btnClear.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"btnCheckout": {
 					"type": "button",
@@ -711,7 +748,8 @@
 					"method": "ObjectMethods/btnCheckout.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"btnDailyReport": {
 					"type": "button",
@@ -723,7 +761,8 @@
 					"method": "ObjectMethods/btnDailyReport.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				},
 				"btnHourlyJournal": {
 					"type": "button",
@@ -735,7 +774,8 @@
 					"method": "ObjectMethods/btnHourlyJournal.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"focusable": false
 				}
 			}
 		}

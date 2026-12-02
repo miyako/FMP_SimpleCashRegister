@@ -161,6 +161,22 @@ works headless in `tool4d` and in GUI 4D alike.
 - **After generating a PDF, open it with `OPEN URL`** (a full file path is
   accepted; convert an HFS path with `Convert path system to POSIX` first) —
   better success feedback than an `ALERT` quoting the path.
+- **Keyboard/touch-first UI**: every button on the Register form carries
+  `"focusable": false` — Tab cannot park on a button and Space cannot
+  simulate a click (the schema notes a focusable object "is always
+  tabable"). The cart list box is the only tab stop: `"enterable": true` +
+  `"focusable": true` let Tab focus it and the arrow keys move the row
+  selection with the native highlight, so 削除 (`LISTBOX GET CELL POSITION`)
+  works without the mouse. Verified live: Tab + ↓ highlights row 1.
+- **Fitted cart list box**: column widths (220+80+110 = 410) equal the list
+  box width, and both scroll bars are `"hidden"` — the 10px slack of the
+  previous 420px box was less than the ≈15px vertical scroll bar, so an
+  unnecessary horizontal scroll bar appeared whenever the vertical one did.
+  Deliberate exception to the "reserve ≈15px" rule: the window is
+  fixed-size and scrolling stays available through the arrow keys and the
+  mouse wheel even with hidden scroll bars. Note the documented caveat: a
+  button that reassigns `Form.cart` (as `Reg_RefreshCartDisplay` does)
+  resets the current position and drops the highlight.
 
 ## 8. GUI test notes
 
