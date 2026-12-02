@@ -666,7 +666,12 @@
 					"method": "ObjectMethods/KeyButton.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"shortcutKey": "[Backspace]",
+					"shortcutAccel": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutControl": false
 				},
 				"btnPayMode": {
 					"type": "button",

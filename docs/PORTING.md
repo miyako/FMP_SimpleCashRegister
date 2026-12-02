@@ -135,6 +135,18 @@ works headless in `tool4d` and in GUI 4D alike.
   `borderStyle: "none"` were white-on-white and invisible. Set
   `"fill": "transparent"` (or a color) explicitly; a `text` object is
   transparent by default, an `input` is not.
+- **Button shortcuts** (`shortcutKey` + modifier flags) drive the keypad
+  from the keyboard: digits `0`–`9` as plain characters, Backspace as the
+  special value `"[Backspace]"` (the schema enumerates `[F1]`…`[Esc]`,
+  `[Backspace]`, arrows, etc. for non-character keys). Verified live by
+  typing `2000` + Backspace → the deposit showed ¥200 with no mouse click.
+- **`String(value; format)` overflows silently**: a format holds one digit
+  position per `#`/`0`, and a value that does not fit renders as `<<<<<<<`
+  (`String(999999999; "###,##0")` → `<<<<<<<`, 7 positions for 9 digits).
+  Keep the input cap and the display format aligned: the keypad buffer caps
+  at 9 digits and `Reg_FormatYen` uses `"###,###,##0"` (9 positions), so the
+  largest enterable amount always renders in full. Verified live at the cap
+  (¥200,000,000) and headless (`Reg_FormatYen(999999999)`).
 
 ## 8. GUI test notes
 
